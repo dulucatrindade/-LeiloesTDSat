@@ -97,6 +97,7 @@ public class vendasVIEW extends javax.swing.JFrame {
 
         listagemVIEW lista = new listagemVIEW();
         lista.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     /**
