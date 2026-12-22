@@ -114,5 +114,45 @@ public class ProdutosDAO {
                     "Erro ao vender produto: " + erro.getMessage());
         }
     }
+    
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+
+        conn = new conectaDAO().connectDB();
+
+        try {
+
+            String sql = "SELECT * FROM produtos WHERE status = ?";
+
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+
+            resultset = prep.executeQuery();
+
+            while (resultset.next()) {
+
+                ProdutosDTO produto = new ProdutosDTO();
+
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+
+                vendidos.add(produto);
+            }
+
+            resultset.close();
+            prep.close();
+            conn.close();
+
+        } catch (Exception erro) {
+
+            JOptionPane.showMessageDialog(null,
+                    "Erro ao listar produtos vendidos: " + erro.getMessage());
+        }
+
+        return vendidos;
+    }
 }
 
